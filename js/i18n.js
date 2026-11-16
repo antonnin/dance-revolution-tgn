@@ -21,9 +21,9 @@ const translations = {
     "L'accés requereix un compte creat a Firebase i autoritzat com a administrador.": 'Para acceder, necesitas una cuenta de Firebase autorizada como administradora.',
     'Torna a la pàgina anterior': 'Volver a la página anterior',
     'EDUCACIÓ FÍSICA · JOC · TECNOLOGIA': 'EDUCACIÓN FÍSICA · JUEGO · TECNOLOGÍA',
-    'Ara, el Dance Revolution EF': '¡Ahora, Dance Revolution EF',
-    'en pantalla gran!': 'en pantalla grande!',
-    "El ritme es viu amb els peus, no mirant a terra. Portem el joc a la pantalla del gimnàs perquè tothom pugui seguir la coreografia, moure's i gaudir del repte.": 'El ritmo se vive con los pies, no mirando al suelo. Llevamos el juego a la pantalla del gimnasio para que todo el mundo pueda seguir la coreografía, moverse y disfrutar del reto.',
+    '🎶👟 Del moviment': '🎶👟 ¡Del movimiento',
+    'al codi!': 'al código!',
+    'Dance Revolution TGN és una proposta educativa que connecta l’Educació Física amb el pensament computacional a través del ball, la música i el joc. Amb Scratch, Makey Makey i quadrats de ball, l’alumnat segueix seqüències de passos, treballa el ritme i la coordinació i crea les seves pròpies coreografies. Explora el joc, les plantilles i els recursos per portar-lo a l’aula.': 'Dance Revolution TGN es una propuesta educativa que conecta la Educación Física con el pensamiento computacional a través del baile, la música y el juego. Con Scratch, Makey Makey y cuadrados de baile, el alumnado sigue secuencias de pasos, trabaja el ritmo y la coordinación y crea sus propias coreografías. Explora el juego, las plantillas y los recursos para llevarlo al aula.',
     'Descobreix el joc': 'Descubre el juego',
     'MÉS MOVIMENT, MÉS POSSIBILITATS': 'Más movimiento, más posibilidades',
     'Un joc que connecta': 'Un juego que conecta',
@@ -357,7 +357,7 @@ function applyLanguage(nextLanguage, animate = true) {
         : originalTitle;
     if (description && originalDescription) {
         description.content = language === 'es'
-            ? 'Dance Revolution EF: una propuesta de juego, movimiento y tecnología para proyectar la Educación Física en pantalla grande.'
+            ? 'Dance Revolution TGN conecta la Educación Física con el pensamiento computacional a través del baile, la música, Scratch y Makey Makey.'
             : originalDescription;
     }
 
