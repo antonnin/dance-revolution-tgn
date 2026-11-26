@@ -36,6 +36,7 @@ export const doc = firestoreSdk?.doc;
 export const getDoc = firestoreSdk?.getDoc;
 export const onSnapshot = firestoreSdk?.onSnapshot;
 export const query = firestoreSdk?.query;
+export const runTransaction = firestoreSdk?.runTransaction;
 export const serverTimestamp = firestoreSdk?.serverTimestamp;
 export const updateDoc = firestoreSdk?.updateDoc;
 export const where = firestoreSdk?.where;

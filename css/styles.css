@@ -1650,6 +1650,35 @@ html:not([lang="es"]) .spanish-opening-mark {
     letter-spacing: 0;
 }
 
+.visit-counter {
+    display: grid;
+    min-width: 9.5rem;
+    justify-items: center;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid rgba(57, 239, 255, 0.25);
+    border-radius: 0.7rem;
+    background: rgba(57, 239, 255, 0.055);
+}
+
+.visit-counter-label {
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.visit-counter strong {
+    color: var(--cyan);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
 .contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -2055,6 +2084,10 @@ html:not([lang="es"]) .spanish-opening-mark {
     .legal-note {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .visit-counter {
+        justify-items: start;
     }
 
     .funding-logo {

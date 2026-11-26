@@ -2,7 +2,7 @@
 
 Dance Revolution EF és un projecte educatiu per portar el joc i el moviment de Dance Dance Revolution a les sessions d'Educació Física. Combina una activitat de ball projectada, programació amb Scratch, una pista interactiva amb Makey Makey i recursos per adaptar la proposta a diferents etapes educatives.
 
-El web també permet que els centres comparteixin com ha anat l'activitat. Les aportacions es revisen abans de publicar-se i, un cop validades, alimenten els resultats i el mural de la comunitat.
+El web també permet que els centres comparteixin com ha anat l'activitat. Les aportacions es revisen abans de publicar-se i, un cop validades, alimenten els resultats i el mural de la comunitat. El comptador del peu registra les visites en un document compartit de Firestore, independentment de l'idioma.
 
 ## Funcionalitats
 
@@ -14,6 +14,7 @@ El web també permet que els centres comparteixin com ha anat l'activitat. Les a
 - **Comunitat:** ofereix un formulari perquè els centres indiquin l'etapa, valorin la sessió, triïn recomanacions i una cançó i, opcionalment, comparteixin una idea oberta.
 - **Resultats i mural:** mostra les respostes validades en estadístiques per etapa, valoració, recomanacions i cançons. Les propostes obertes apareixen al mural amb el nom del centre i la data.
 - **Moderació:** l'espai d'administració permet revisar aportacions pendents, validar-les, descartar-les, esborrar-ne de publicades i tancar la sessió.
+- **Comptador de visites:** mostra al peu el total compartit de visites en català i castellà.
 - **Navegació adaptable:** les seccions tenen adreces pròpies, la navegació es pot fer amb teclat i el disseny s'adapta a pantalles petites.
 
 ## Tecnologies i publicació
@@ -30,7 +31,7 @@ El workflow de GitHub Actions de `.github/workflows/pages.yml` publica el contin
 | `css/styles.css` | Estils, disseny adaptable i estètica arcade. |
 | `js/main.js` | Navegació, formulari, resultats, mural i moderació. |
 | `js/firebase-client.js` | Inicialització del client de Firebase i càrrega dels SDK des de Google. |
-| `firestore.rules` | Regles d'accés i validació de les aportacions i dels comptes administradors. |
+| `firestore.rules` | Regles d'accés i validació de les aportacions, dels comptes administradors i del comptador de visites. |
 | `404.html` | Recuperació de les rutes de secció a GitHub Pages. |
 | `dance_revolution_tgn.html` | Redirecció per compatibilitat a la pàgina principal. |
 | `.github/workflows/pages.yml` | Publicació automàtica a GitHub Pages. |
@@ -50,7 +51,7 @@ Per habilitar la comunitat i l'administració en un projecte:
 5. Publica a Firestore les regles de `firestore.rules`.
 6. A les opcions del repositori, activa GitHub Pages amb GitHub Actions. Després d'un push a `main`, comprova l'estat de la publicació a la pestanya **Actions**.
 
-Les visites poden consultar només les aportacions aprovades i enviar-ne de noves amb estat pendent. L'administració pot consultar totes les aportacions i gestionar-ne l'estat. Les regles de Firestore són imprescindibles: amagar l'espai d'administració a la interfície no el protegiria per si sol.
+Les visites poden consultar només les aportacions aprovades i enviar-ne de noves amb estat pendent. El comptador utilitza el document `siteStats/visits`: les visites el poden llegir i incrementar d'una en una, però no poden substituir el valor, esborrar-lo ni consultar altres documents d'estadístiques. Tant les visites en català com en castellà s'acumulen en aquest únic comptador. L'administració pot consultar totes les aportacions i gestionar-ne l'estat. Les regles de Firestore són imprescindibles: amagar l'espai d'administració a la interfície no el protegiria per si sol.
 
 Les entrades noves inclouen el nom del centre (fins a 120 caràcters), l'etapa, la valoració, almenys una recomanació, la cançó i una resposta oberta opcional (fins a 1.000 caràcters). No s'hi han d'introduir dades personals ni informació que permeti identificar l'alumnat. El nom del centre es mostra al mural quan una aportació amb resposta oberta ha estat validada. Les regles actuals no incorporen un límit de freqüència per als enviaments.
 

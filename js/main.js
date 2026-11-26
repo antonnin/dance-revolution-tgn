@@ -11,6 +11,7 @@ import {
     onAuthStateChanged,
     onSnapshot,
     query,
+    runTransaction,
     serverTimestamp,
     signInWithEmailAndPassword,
     signOut,
@@ -205,6 +206,42 @@ function ensureFirebaseConfigured() {
     }
     if (!db || !auth) {
         throw new Error(`No s'ha pogut inicialitzar Firebase: ${firebaseInitializationError || 'revisa la configuració web del projecte.'}`);
+    }
+}
+
+async function recordVisit() {
+    const counter = document.querySelector('#visit-counter-count');
+    let visitCount = null;
+    let visitError = false;
+    const renderCount = () => {
+        if (visitError) {
+            counter.textContent = t('No disponible');
+        } else if (visitCount !== null) {
+            counter.textContent = new Intl.NumberFormat(dateLocale()).format(visitCount);
+        }
+    };
+
+    window.addEventListener('site-language-change', renderCount);
+
+    try {
+        ensureFirebaseConfigured();
+        const counterReference = doc(db, 'siteStats', 'visits');
+        visitCount = await runTransaction(db, async (transaction) => {
+            const snapshot = await transaction.get(counterReference);
+            const currentCount = snapshot.exists() ? snapshot.data().count : 0;
+            if (!Number.isSafeInteger(currentCount) || currentCount < 0) {
+                throw new Error('El comptador de visites conté un valor no vàlid.');
+            }
+
+            const nextCount = currentCount + 1;
+            transaction.set(counterReference, { count: nextCount });
+            return nextCount;
+        });
+        renderCount();
+    } catch (error) {
+        console.error("No s'ha pogut registrar la visita.", error);
+        visitError = true;
+        renderCount();
     }
 }
 
@@ -654,6 +691,7 @@ const routeTab = tabIds.includes(currentPathSegment) ? currentPathSegment : '';
 const initialTab = [requestedTab, routeTab, legacyHashTab].find((tabId) => tabIds.includes(tabId)) || 'motivacio';
 updateAdminVisibility();
 openTab(initialTab, false);
+recordVisit();
 if (requestedTab || routeTab || legacyHashTab) {
     const languageQuery = window.siteI18n?.language === 'es' ? '?lang=es' : '';
     window.history.replaceState(null, '', `${pageBasePath}${initialTab}${languageQuery}`);

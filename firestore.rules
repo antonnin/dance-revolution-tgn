@@ -87,5 +87,21 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == userId;
       allow list, create, update, delete: if false;
     }
+
+    match /siteStats/{statId} {
+      allow get: if statId == 'visits';
+      allow list: if false;
+      allow create: if statId == 'visits'
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == 1;
+      allow update: if statId == 'visits'
+        && resource.data.keys().hasOnly(['count'])
+        && resource.data.count is int
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
   }
 }
