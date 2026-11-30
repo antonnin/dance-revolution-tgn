@@ -553,6 +553,10 @@ html:not([lang="es"]) .spanish-opening-mark {
     text-align: center;
 }
 
+.tab-panel#motivacio > .section-heading {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
 .section-heading,
 .feature-card,
 .cta-strip {
