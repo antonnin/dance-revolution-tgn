@@ -555,8 +555,7 @@ html:not([lang="es"]) .spanish-opening-mark {
 
 .section-heading,
 .feature-card,
-.cta-strip,
-.community-card {
+.cta-strip {
     animation: section-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -645,7 +644,6 @@ html:not([lang="es"]) .spanish-opening-mark {
 
 .feature-card h3,
 .guide-card h2,
-.community-card h2,
 .original-resource h2 {
     margin-bottom: 0.7rem;
     font-family: var(--font-display);
@@ -657,7 +655,6 @@ html:not([lang="es"]) .spanish-opening-mark {
 
 .feature-card p,
 .guide-card p,
-.community-card p,
 .original-resource p {
     margin-bottom: 0;
     color: var(--muted);
@@ -1125,19 +1122,54 @@ html:not([lang="es"]) .spanish-opening-mark {
     color: var(--ink);
 }
 
-.community-card {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    background: linear-gradient(145deg, rgba(22, 28, 44, 0.96), rgba(13, 16, 27, 0.94));
+.community-experiences {
+    margin-top: 2rem;
 }
 
-.community-card article + article {
-    padding-left: 2rem;
-    border-left: 1px solid var(--line);
+.community-experiences > h2 {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.1;
+}
+
+.community-experience {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(22, 28, 44, 0.88), rgba(13, 16, 27, 0.9));
+}
+
+.community-experience + .community-experience {
+    margin-top: 1.25rem;
+}
+
+.community-experience h3 {
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    line-height: 1.2;
+}
+
+.experience-video-frame {
+    width: min(100%, 900px);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(57, 239, 255, 0.22);
+    border-radius: 0.85rem;
+    background: #05070c;
+}
+
+.experience-video-frame--portrait {
+    display: none;
+}
+
+.experience-video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .community-lab {
@@ -1171,39 +1203,7 @@ html:not([lang="es"]) .spanish-opening-mark {
     color: var(--muted);
 }
 
-.inspiration-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
-}
-
-.inspiration-card {
-    position: relative;
-    min-height: 190px;
-    padding: 1.35rem;
-    border: 1px solid var(--line);
-    border-radius: 0.85rem;
-    background: rgba(8, 11, 19, 0.65);
-    transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
-}
-
-.inspiration-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(57, 239, 255, 0.42);
-    background: rgba(57, 239, 255, 0.045);
-}
-
-.inspiration-index {
-    display: inline-block;
-    margin-bottom: 1.3rem;
-    color: var(--cyan);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-}
-
-.inspiration-card h3,
+.share-copy h2,
 .share-copy h3 {
     margin-bottom: 0.55rem;
     font-family: var(--font-display);
@@ -1213,7 +1213,6 @@ html:not([lang="es"]) .spanish-opening-mark {
     line-height: 1.2;
 }
 
-.inspiration-card p,
 .share-copy > p:not(.eyebrow) {
     margin-bottom: 0;
     color: var(--muted);
@@ -1662,15 +1661,6 @@ html:not([lang="es"]) .spanish-opening-mark {
     color: #ff91dc;
 }
 
-.community-card h2 {
-    font-size: 1.12rem;
-}
-
-.community-card .text-link {
-    display: inline-block;
-    margin-top: 1.2rem;
-}
-
 .site-footer {
     position: relative;
     z-index: 1;
@@ -2017,6 +2007,16 @@ html:not([lang="es"]) .spanish-opening-mark {
         padding: 2.5rem 0;
     }
 
+    .experience-video-frame--landscape {
+        display: none;
+    }
+
+    .experience-video-frame--portrait {
+        display: block;
+        width: min(100%, 420px);
+        aspect-ratio: 9 / 16;
+    }
+
     .hero {
         min-height: 420px;
         padding: 2.2rem 1.45rem;
@@ -2059,8 +2059,6 @@ html:not([lang="es"]) .spanish-opening-mark {
 
     .feature-grid,
     .resource-grid,
-    .community-card,
-    .inspiration-grid,
     .share-experience,
     .template-layout,
     .game-layout {
@@ -2108,20 +2106,6 @@ html:not([lang="es"]) .spanish-opening-mark {
 
     .original-resource .button {
         margin-left: 0;
-    }
-
-    .community-card article + article {
-        padding: 1.5rem 0 0;
-        border-top: 1px solid var(--line);
-        border-left: 0;
-    }
-
-    .inspiration-card {
-        min-height: auto;
-    }
-
-    .inspiration-index {
-        margin-bottom: 0.7rem;
     }
 
     .experience-form .button {
