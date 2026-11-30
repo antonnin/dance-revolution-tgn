@@ -1700,8 +1700,6 @@ html:not([lang="es"]) .spanish-opening-mark {
     position: relative;
     z-index: 1;
     border-top: 1px solid var(--line);
-    background: rgba(9, 11, 21, 0.5);
-    backdrop-filter: blur(8px);
 }
 
 .footer-inner {

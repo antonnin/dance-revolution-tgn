@@ -87,6 +87,13 @@ if (landingVideo && videoSoundToggle) {
         playLandingVideo();
     }
 
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible'
+            && document.querySelector('#motivacio')?.classList.contains('is-active')) {
+            playLandingVideo();
+        }
+    });
+
     reducedMotionPreference.addEventListener('change', ({ matches }) => {
         if (matches) landingVideo.pause();
         else if (document.querySelector('#motivacio')?.classList.contains('is-active')) playLandingVideo();
