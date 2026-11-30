@@ -254,6 +254,83 @@ a:focus-visible {
     display: none;
 }
 
+.tab-panel#motivacio.is-active {
+    position: relative;
+    isolation: isolate;
+}
+
+.landing-video-backdrop {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(rgba(9, 11, 21, 0.48), rgba(9, 11, 21, 0.68));
+    pointer-events: none;
+}
+
+.landing-video-backdrop::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 11, 21, 0.3), transparent 60%);
+    content: "";
+}
+
+.landing-video-backdrop video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.62;
+    filter: blur(5px) brightness(0.72) saturate(0.82);
+    transform: scale(1.04);
+}
+
+.tab-panel#motivacio.is-active > :not(.landing-video-backdrop) {
+    position: relative;
+    z-index: 1;
+}
+
+.tab-panel#motivacio .hero {
+    background:
+        linear-gradient(117deg, rgba(10, 15, 31, 0.72) 13%, rgba(13, 16, 33, 0.64) 55%, rgba(45, 12, 49, 0.56)),
+        repeating-linear-gradient(90deg, transparent 0 58px, rgba(57, 239, 255, 0.035) 59px 60px);
+}
+
+.tab-panel#motivacio .feature-card {
+    background: linear-gradient(145deg, rgba(22, 28, 44, 0.7), rgba(13, 16, 27, 0.72));
+    backdrop-filter: blur(5px);
+}
+
+.tab-panel#motivacio .cta-strip {
+    background: linear-gradient(100deg, rgba(35, 18, 42, 0.72), rgba(13, 34, 43, 0.68));
+    backdrop-filter: blur(5px);
+}
+
+.video-sound-toggle {
+    position: fixed !important;
+    z-index: 2 !important;
+    right: max(1.25rem, calc((100vw - 1240px) / 2));
+    bottom: 1.25rem;
+    min-height: 46px;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(57, 239, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(9, 11, 21, 0.86);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+}
+
+.video-sound-toggle:hover {
+    background: rgba(17, 21, 34, 0.96);
+}
+
+.video-sound-toggle[aria-pressed="true"] {
+    border-color: var(--magenta);
+}
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -1965,6 +2042,16 @@ html:not([lang="es"]) .spanish-opening-mark {
         padding: 2.2rem 1.45rem;
     }
 
+    .landing-video-backdrop video {
+        object-position: center;
+        filter: blur(3px) brightness(0.68) saturate(0.82);
+    }
+
+    .video-sound-toggle {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+
     .hero h1 {
         font-size: clamp(2rem, 9.2vw, 3.4rem);
         max-width: 100%;
@@ -2134,6 +2221,14 @@ html:not([lang="es"]) .spanish-opening-mark {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+
+    .landing-video-backdrop {
+        display: none;
+    }
+
+    .video-sound-toggle {
+        display: none;
     }
 }
 

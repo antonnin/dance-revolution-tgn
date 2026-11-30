@@ -26,6 +26,9 @@ const tabButtons = [...document.querySelectorAll('[role="tab"]')];
 const tabPanels = [...document.querySelectorAll('.tab-panel')];
 const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
 const mainNav = document.querySelector('#main-nav');
+const landingVideo = document.querySelector('#landing-video');
+const videoSoundToggle = document.querySelector('#video-sound-toggle');
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const tabIds = tabPanels.map((panel) => panel.id);
 const pathSegments = window.location.pathname.split('/').filter(Boolean);
 const currentPathSegment = pathSegments[pathSegments.length - 1] || '';
@@ -62,6 +65,49 @@ let stopCommunityListener = null;
 let stopAdminListener = null;
 let previousTabId = 'motivacio';
 
+function updateVideoSoundToggle() {
+    const isMuted = landingVideo.muted;
+    videoSoundToggle.setAttribute('aria-pressed', String(!isMuted));
+    videoSoundToggle.setAttribute('aria-label', t(isMuted ? 'Activa el so del vídeo' : 'Silencia el so del vídeo'));
+    videoSoundToggle.textContent = t(isMuted ? 'Activa el so' : 'Silencia el so');
+}
+
+function playLandingVideo() {
+    if (!landingVideo || reducedMotionPreference.matches) return;
+
+    landingVideo.play().catch((error) => {
+        console.error('No s’ha pogut reproduir el vídeo de fons de la portada.', error);
+    });
+}
+
+if (landingVideo && videoSoundToggle) {
+    if (reducedMotionPreference.matches) {
+        landingVideo.pause();
+    } else {
+        playLandingVideo();
+    }
+
+    reducedMotionPreference.addEventListener('change', ({ matches }) => {
+        if (matches) landingVideo.pause();
+        else if (document.querySelector('#motivacio')?.classList.contains('is-active')) playLandingVideo();
+    });
+    landingVideo.addEventListener('error', () => {
+        console.error('No s’ha pogut carregar el vídeo de fons de la portada.', landingVideo.error);
+    });
+    videoSoundToggle.addEventListener('click', () => {
+        landingVideo.muted = !landingVideo.muted;
+        updateVideoSoundToggle();
+        if (!landingVideo.paused || reducedMotionPreference.matches) return;
+
+        landingVideo.play().catch((error) => {
+            console.error('No s’ha pogut reproduir el vídeo de fons de la portada.', error);
+            landingVideo.muted = true;
+            updateVideoSoundToggle();
+        });
+    });
+    window.addEventListener('site-language-change', updateVideoSoundToggle);
+}
+
 function setMobileNavOpen(isOpen) {
     mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
     mainNav.classList.toggle('is-open', isOpen);
@@ -90,6 +136,9 @@ function openTab(tabId, updateHistory = true) {
         console.error(`No s'ha trobat la pestanya "${tabId}".`);
         return;
     }
+
+    if (tabId === 'motivacio') playLandingVideo();
+    else landingVideo?.pause();
 
     const currentPanel = tabPanels.find((panel) => panel.classList.contains('is-active'));
     if (tabId === 'gestio' && currentPanel && currentPanel.id !== 'gestio') {
