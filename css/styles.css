@@ -1697,8 +1697,10 @@ html:not([lang="es"]) .spanish-opening-mark {
 }
 
 .site-footer {
+    position: relative;
+    z-index: 1;
     border-top: 1px solid var(--line);
-    background: rgba(5, 6, 12, 0.72);
+    background: var(--ink);
 }
 
 .footer-inner {
