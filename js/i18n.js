@@ -105,7 +105,6 @@ const translations = {
     '6 Heavy 1-2': '6 Pesado 1-2',
     '7 Expert 1-2': '7 Experto 1-2',
     '8 Revolution 1-2': '8 Revolución 1-2',
-    'Fitxa en blanc i negre': 'Ficha en blanco y negro',
     'Targetes de ritme blaves': 'Tarjetas de ritmo azules',
     'Obrir carpeta': 'Abrir carpeta',
     'Aquestes targetes s\'utilitzen a la part 2 de la SA. La galeria mostra les fitxes actuals; obre la carpeta per veure possibles actualitzacions.': 'Estas tarjetas se utilizan en la parte 2 de la situación de aprendizaje. La galería muestra las fichas actuales; abre la carpeta para ver posibles actualizaciones.',
